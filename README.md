@@ -29,3 +29,5 @@ npm run lint, npm run typecheck, npm test, npm run test:integration, npm run e2e
 - SECURITY.md
 - COPYRIGHT.md
 - ENGINEERING_REVIEW.md
+## Production browser verification
+After building, run npm run e2e:production against the actual Node production server. Windows users can double-click start-bandforge.cmd to start the local app; keep the terminal open.
