@@ -31,3 +31,5 @@ npm run lint, npm run typecheck, npm test, npm run test:integration, npm run e2e
 - ENGINEERING_REVIEW.md
 ## Production browser verification
 After building, run npm run e2e:production against the actual Node production server. Windows users can double-click start-bandforge.cmd to start the local app; keep the terminal open.
+## GitHub Pages
+Public web app: https://wonlifelong.github.io/BandForge/. The Pages build uses /BandForge/ and a scope-relative service worker. IndexedDB belongs to the browser origin; Pages and local data are separate and may be migrated with backups. The static site defaults to offline mock practice. Optional local AI pairing requires a locally running server, a private BANDFORGE_PAIRING_TOKEN in .env, and explicit configuration in Settings. Browser local-network permissions may be required. Provider keys remain server-side. See AI_PROVIDERS.md.

@@ -1,3 +1,4 @@
+import {timingSafeEqual} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import http from 'node:http'
 import {readFile} from 'node:fs/promises'
@@ -16,10 +17,23 @@ export function createServer(service=createService()){
    if(url.pathname.startsWith('/api/')){
     const host=req.headers.host||''
     if(!/^((localhost|127\.0\.0\.1)(:\d+)?)$/.test(host))return json(403,{error:'Invalid host'})
-    if(req.headers.origin&&!allowed.has(req.headers.origin))return json(403,{error:'Invalid origin'})
+    const origin=req.headers.origin||''
+    const crossOrigin=origin==='https://wonlifelong.github.io'
+    const pair=process.env.BANDFORGE_PAIRING_TOKEN||''
+    if(crossOrigin){
+     if(pair.length<24)return json(403,{error:'Local web pairing disabled'})
+     res.setHeader('Access-Control-Allow-Origin',origin)
+     res.setHeader('Vary','Origin')
+     res.setHeader('Access-Control-Allow-Methods','GET, POST, OPTIONS')
+     res.setHeader('Access-Control-Allow-Headers','Content-Type, X-Bandforge-Session, X-Bandforge-Pairing')
+     res.setHeader('Access-Control-Allow-Private-Network','true')
+     if(req.method==='OPTIONS'){res.writeHead(204,{'Cache-Control':'no-store'});res.end();return}
+     const value=Buffer.from(String(req.headers['x-bandforge-pairing']||'')),expected=Buffer.from(pair)
+     if(value.length!==expected.length||!timingSafeEqual(value,expected))return json(403,{error:'Invalid local pairing token'})
+    }else if(origin&&!allowed.has(origin))return json(403,{error:'Invalid origin'})
     const session=String(req.headers['x-bandforge-session']||'')
     if(url.pathname==='/api/status'&&req.method==='GET')return json(200,service.status(session))
-    if(req.method!=='POST'||!allowed.has(req.headers.origin||'')||!String(req.headers['content-type']||'').startsWith('application/json'))return json(403,{error:'Invalid API request'})
+    if(req.method!=='POST'||!(crossOrigin||allowed.has(origin))||!String(req.headers['content-type']||'').startsWith('application/json'))return json(403,{error:'Invalid API request'})
     const route=url.pathname.slice(5);if(!['feedback','reading','speaking','image'].includes(route))return json(404,{error:'Unknown endpoint'})
     const limit=route==='speaking'||route==='image'?16_000_000:100_000
     let size=0;const chunks=[];for await(const chunk of req){size+=chunk.length;if(size>limit)return json(413,{error:'Request too large'});chunks.push(chunk)}
@@ -35,3 +49,4 @@ export function createServer(service=createService()){
  })
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===path.resolve(fileURLToPath(import.meta.url))){createServer().listen(8787,'127.0.0.1',()=>console.log('BandForge: http://127.0.0.1:8787'))}
+

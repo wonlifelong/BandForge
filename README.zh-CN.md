@@ -8,3 +8,8 @@ BandForge 是一个独立、开源、本地优先的雅思学习工作台。支�
 ## Windows 启动
 
 双击 start-bandforge.cmd，首次运行会安装依赖并构建项目。保持启动窗口运行，在浏览器打开 http://127.0.0.1:8787 。关闭服务后，本地网页将无法连接。若已经构建，可直接运行 npm start。生产环境浏览器测试命令为 npm run e2e:production。
+## 在线版
+
+访问 https://wonlifelong.github.io/BandForge/ 。公开网页默认提供离线学习和 Mock AI，资料与学习记录保存在访问者当前浏览器的 IndexedDB。GitHub Pages 采用独立 HTTPS 来源，与本地版本的数据隔离；如需迁移，在原版本导出备份并于目标版本恢复。
+
+可选真实 AI：从仓库下载本地后端，复制 .env.example 为 .env，配置 AI_PROVIDER、AI_API_KEY 及随机 BANDFORGE_PAIRING_TOKEN（至少 24 字符），启动 npm start。打开网页 Settings，输入本机 http://127.0.0.1:8787 与配对令牌，连接后选择 Configured backend。配对令牌只保留在本次网页内存中，刷新需重新连接。API 密钥始终在本地服务端。浏览器可能要求允许本地网络访问；若浏览器阻止连接，可使用本地网页。公开 Pages 不存储共享 API 密钥或提供共享付费服务。
