@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test'
 test('new workspace, personal data, persistence and practice',async({page})=>{
- await page.goto('/')
+ await page.goto('./')
  await expect(page.getByRole('heading',{name:'Make progress, one skill at a time.'})).toBeVisible()
  await page.getByRole('button',{name:'Vocabulary',exact:true}).click()
  await page.getByRole('textbox',{name:'Word',exact:true}).fill('resilient')
@@ -20,7 +20,7 @@ test('new workspace, personal data, persistence and practice',async({page})=>{
  await expect(page.getByText('1 saved sessions', {exact:false})).toBeVisible()
 })
 test('planner and notebook are persisted and dashboard reflects user data',async({page})=>{
- await page.goto('/')
+ await page.goto('./')
  await page.getByRole('button',{name:'Study Planner',exact:true}).click()
  await page.getByRole('textbox',{name:'Task title'}).fill('Review introduction')
  await page.getByRole('button',{name:'Add task'}).click()
@@ -33,7 +33,7 @@ test('planner and notebook are persisted and dashboard reflects user data',async
  await expect(page.getByText('1 open',{exact:true})).toBeVisible()
 })
 test('import, open, organize and delete resource',async({page})=>{
- await page.goto('/')
+ await page.goto('./')
  await page.getByRole('button',{name:'Resource library',exact:true}).click()
  await page.locator('input[aria-label="Import resources"]').setInputFiles({name:'my-study.txt',mimeType:'text/plain',buffer:Buffer.from('Original personal study notes')})
  await expect(page.getByText('my-study.txt',{exact:true})).toBeVisible()
@@ -50,7 +50,7 @@ test('import, open, organize and delete resource',async({page})=>{
 })
 
 test('speaking mock exam state and local history',async({page})=>{
- await page.goto('/')
+ await page.goto('./')
  await page.getByRole('button',{name:'Speaking',exact:true}).click()
  await page.getByLabel('Voice provider').selectOption('text')
  await page.getByRole('button',{name:'Start session'}).click()
@@ -69,7 +69,7 @@ test('speaking mock exam state and local history',async({page})=>{
  await expect(page.getByText(/full ·/)).toBeVisible()
 })
 test('reading examination hides tutoring, saves answers and marks supplied key',async({page})=>{
- await page.goto('/')
+ await page.goto('./')
  await page.getByRole('button',{name:'Settings',exact:true}).click()
  await page.getByText('Enable original demo prompts').click()
  await page.getByRole('button',{name:'Reading',exact:true}).click()
@@ -91,7 +91,7 @@ test('reading examination hides tutoring, saves answers and marks supplied key',
  await expect(page.getByText('Natural Chinese translation',{exact:true})).toBeVisible()
 })
 test('listening import audio, transcript, dictation, review and exam restriction',async({page})=>{
- await page.goto('/')
+ await page.goto('./')
  await page.getByRole('button',{name:'Listening',exact:true}).click()
  const wav=Buffer.alloc(44+16000);wav.write('RIFF');wav.writeUInt32LE(wav.length-8,4);wav.write('WAVEfmt ',8);wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);wav.writeUInt32LE(8000,24);wav.writeUInt32LE(16000,28);wav.writeUInt16LE(2,32);wav.writeUInt16LE(16,34);wav.write('data',36);wav.writeUInt32LE(16000,40)
  await page.locator('input[type=file][accept=".mp3,.wav,.m4a"]').setInputFiles({name:'personal.wav',mimeType:'audio/wav',buffer:wav})
@@ -111,7 +111,7 @@ test('listening import audio, transcript, dictation, review and exam restriction
  await page.getByRole('button',{name:'Submit examination'}).click()
 })
 test('learning memory FSRS recall, adaptive planning and analytics',async({page})=>{
- await page.goto('/')
+ await page.goto('./')
  await page.getByRole('button',{name:'Vocabulary',exact:true}).click()
  await page.getByLabel('Word',{exact:true}).fill('habitat')
  await page.getByLabel('Meaning',{exact:true}).fill('Natural home')
@@ -131,7 +131,7 @@ test('learning memory FSRS recall, adaptive planning and analytics',async({page}
 import AxeBuilder from '@axe-core/playwright'
 test('mobile navigation, empty dashboard and accessibility smoke',async({page})=>{
  await page.setViewportSize({width:390,height:844})
- await page.goto('/')
+ await page.goto('./')
  await expect(page.getByRole('heading',{name:'Make progress, one skill at a time.'})).toBeVisible()
  await page.getByRole('button',{name:'Open menu'}).click()
  await page.getByRole('button',{name:'Resource library',exact:true}).click()
@@ -142,7 +142,7 @@ test('mobile navigation, empty dashboard and accessibility smoke',async({page})=
 })
 test('offline local practice without API and memory deletion',async({page})=>{
  await page.route('**/api/**',route=>route.abort())
- await page.goto('/')
+ await page.goto('./')
  await page.getByRole('button',{name:'Writing',exact:true}).click()
  await page.getByPlaceholder('Write your essay here…').fill('My offline essay.')
  await page.getByRole('button',{name:'Get AI feedback'}).click()
@@ -155,4 +155,5 @@ test('offline local practice without API and memory deletion',async({page})=>{
  await page.getByRole('button',{name:'Study history',exact:true}).click()
  await expect(page.getByText('No completed sessions yet.')).toBeVisible()
 })
+
 
