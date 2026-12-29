@@ -1,0 +1,6 @@
+import {test,expect} from 'vitest'
+import {parseTranscript,compareWords,categorize,examRemaining,emptyListening,waveform} from './listening'
+test('SRT and VTT parse timestamped user-provided cues',()=>{const s=parseTranscript('1\n00:00:01,000 --> 00:00:03,500\nhello world','test.srt',10);expect(s.source).toBe('user');expect(s.segments[0].end).toBe(3.5);expect(parseTranscript('WEBVTT\n\n00:01.000 --> 00:02.000\nhello','test.vtt',5).segments[0].start).toBe(1)})
+test('word alignment detects missing, additional and incorrect',()=>{expect(compareWords('one two three','one three').diff.some(d=>d.kind==='missing')).toBe(true);expect(compareWords('one three','one two three').diff.some(d=>d.kind==='additional')).toBe(true);expect(compareWords('one two','one four').accuracy).toBe(50)})
+test('categories detect word limits, plural and numbers',()=>{expect(categorize('trees','tree')).toBe('Singular and plural');expect(categorize('2025','2026')).toBe('Numbers and dates');expect(categorize('tree','two trees',1)).toBe('Word-limit violations')})
+test('timer and waveform use real data',()=>{expect(examRemaining({...emptyListening,minutes:1,examStarted:1000},31000)).toBe(30);expect(waveform(new Float32Array([0,.5,-1,0]),2)).toEqual([.5,1])})

@@ -1,0 +1,6 @@
+let session=crypto.randomUUID()
+export type ProviderStatus={provider:string;capabilities:string[];configured:boolean;limitUSD:number;maxCalls:number;usage:{requests:number;inputTokens:number;outputTokens:number;audioSeconds:number;characters:number;estimatedUSD:number|null};pricing:Record<string,number|null>;realtimeNote:string}
+export function resetProviderSession(){session=crypto.randomUUID();if(typeof window!=='undefined')window.dispatchEvent(new Event('bandforge-usage'))}
+export async function providerStatus():Promise<ProviderStatus>{const r=await fetch('/api/status',{headers:{'X-Bandforge-Session':session}});if(!r.ok)throw Error('Backend unavailable');return r.json()}
+export async function providerRequest(route:string,body:object,signal?:AbortSignal){const response=await fetch('/api/'+route,{method:'POST',headers:{'Content-Type':'application/json','X-Bandforge-Session':session},body:JSON.stringify({...body,consent:true}),signal});if(typeof window!=='undefined')window.dispatchEvent(new Event('bandforge-usage'));const data=typeof response.json==="function"?await response.json().catch(()=>({})):{};if(!response.ok)throw Error(typeof data.error==='string'?data.error:'Provider unavailable ('+response.status+')');return data}
+

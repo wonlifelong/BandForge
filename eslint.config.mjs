@@ -1,0 +1,9 @@
+import js from '@eslint/js'
+import ts from 'typescript-eslint'
+import globals from 'globals'
+export default [
+ {ignores:['dist/**','node_modules/**','test-results/**','playwright-report/**']},
+ js.configs.recommended,
+ ...ts.configs.recommended,
+ {files:['**/*.{ts,tsx,mjs,js}'],languageOptions:{globals:{...globals.browser,...globals.node,...globals.serviceworker}},rules:{'no-unused-vars':'off','@typescript-eslint/no-unused-vars':['warn',{argsIgnorePattern:'^_',varsIgnorePattern:'^_'}],'@typescript-eslint/no-explicit-any':'warn','no-empty':['error',{allowEmptyCatch:true}]}},
+]

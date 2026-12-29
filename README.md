@@ -1,0 +1,31 @@
+# BandForge
+
+Independent, MIT-licensed local-first IELTS preparation workspace. Includes a resource library, four skill modules, vocabulary FSRS review, mistake notebook, adaptive plan, analytics and AI tutor. Original demo content only. No official affiliation. AI band scores are unofficial estimates.
+
+## Run locally
+
+Requires Node.js 24+ and npm.
+
+- npm ci
+- npm run build
+- npm start
+
+Open http://127.0.0.1:8787. For development use npm run dev. The default provider is offline; browser mock practice is available without credentials. Configure optional server-side BYOK using .env.example and AI_PROVIDERS.md.
+
+## Verification
+
+npm run lint, npm run typecheck, npm test, npm run test:integration, npm run e2e, npm run build. Playwright uses Microsoft Edge.
+
+## Documentation
+
+- README.zh-CN.md
+- ARCHITECTURE.md
+- INSTALLATION.md
+- SELF_HOSTING.md
+- AI_PROVIDERS.md
+- LEARNING_MEMORY.md
+- CONTRIBUTING.md
+- PRIVACY.md
+- SECURITY.md
+- COPYRIGHT.md
+- ENGINEERING_REVIEW.md
