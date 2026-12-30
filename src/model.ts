@@ -16,6 +16,7 @@ export type State = { learner:Profile;attempts:Attempt[];revisions:Revision[]; l
 export const initial:State={learner:{dailyMinutes:45,workload:"normal",priorities:[],selfBands:{},grammar:[]},attempts:[],revisions:[],listeningSessions:{},listeningReview:[],readingSheets:{},sentenceAnalyses:[],exams:[],examDate:"",language:"en",demo:false,vocabulary:[],tasks:[],target:7,theme:'light',mode:'mock',resources:[],history:[],mistakes:[],essay:'',notes:'',dictation:'',recordings:[]}
 class WorkspaceDB extends Dexie {
  workspace!:Table<{id:string;state:State},string>
+ // Keep the original database identity so the rename never migrates or clears user records.
  constructor(){super('bandforge');this.version(1).stores({workspace:'id'})}
 }
 const db=new WorkspaceDB()

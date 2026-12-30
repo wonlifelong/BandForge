@@ -27,10 +27,11 @@ type EncodedBlob={type:string;data:string}
 type BackupExam=Omit<State["exams"][number],"turns">&{turns:(Omit<State["exams"][number]["turns"][number],"audio">&{audio?:EncodedBlob})[]}
 async function encode(blob:Blob):Promise<EncodedBlob>{const data=new Uint8Array(await blob.arrayBuffer());let str='';for(let i=0;i<data.length;i+=8192)str+=String.fromCharCode(...data.subarray(i,i+8192));return {type:blob.type,data:btoa(str)}}
 function decode(value:EncodedBlob){if(!value||typeof value.data!=='string'||typeof value.type!=='string')throw Error('Invalid backup file data');return new Blob([Uint8Array.from(atob(value.data),c=>c.charCodeAt(0))],{type:value.type})}
+// The original backup format identifier remains stable across the branding change.
 export async function backup(state:State){return JSON.stringify({format:'bandforge-backup',version:1,state:{...state,exams:await Promise.all((state.exams||[]).map(async e=>({...e,turns:await Promise.all(e.turns.map(async t=>({...t,audio:t.audio?await encode(t.audio):undefined})))}))),resources:await Promise.all(state.resources.map(async r=>({...r,blob:await encode(r.blob)}))),recordings:await Promise.all(state.recordings.map(async r=>({...r,blob:await encode(r.blob)})))}})}
 export function restore(text:string):State{
  const data=JSON.parse(text)
- if(data.format!=='bandforge-backup'||data.version!==1||!data.state||!Array.isArray(data.state.resources)||!Array.isArray(data.state.recordings))throw Error('Invalid BandForge backup')
+ if(data.format!=='bandforge-backup'||data.version!==1||!data.state||!Array.isArray(data.state.resources)||!Array.isArray(data.state.recordings))throw Error('Invalid IELTSForge backup')
  const s=data.state; if(typeof s.target!=='number'||s.target<1||s.target>9||!['light','dark'].includes(s.theme)||!['mock','real'].includes(s.mode))throw Error('Invalid backup settings')
  for(const key of ['history','mistakes','vocabulary','tasks'])if(!Array.isArray(s[key]))throw Error('Invalid workspace data')
  const resources:Resource[]=s.resources.map((r:Resource&{blob:EncodedBlob})=>{if(typeof r.id!=='string'||typeof r.name!=='string'||resourceKind(r.name)!==r.kind)throw Error('Invalid resource');return {...r,blob:decode(r.blob)}})

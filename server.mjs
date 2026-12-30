@@ -6,7 +6,7 @@ import path from 'node:path'
 import {ApiError,createService} from './ai-provider.mjs'
 const root=path.resolve('dist')
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.webmanifest':'application/manifest+json'}
-const allowed=new Set((process.env.BANDFORGE_ORIGINS||'http://127.0.0.1:8787,http://localhost:8787,http://127.0.0.1:5173,http://localhost:5173').split(','))
+const allowed=new Set((process.env.IELTSFORGE_ORIGINS||process.env.BANDFORGE_ORIGINS||'http://127.0.0.1:8787,http://localhost:8787,http://127.0.0.1:5173,http://localhost:5173').split(','))
 export function createServer(service=createService()){
  return http.createServer(async(req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Frame-Options','DENY');res.setHeader('Permissions-Policy','microphone=(self), camera=()')
@@ -19,7 +19,7 @@ export function createServer(service=createService()){
     if(!/^((localhost|127\.0\.0\.1)(:\d+)?)$/.test(host))return json(403,{error:'Invalid host'})
     const origin=req.headers.origin||''
     const crossOrigin=origin==='https://wonlifelong.github.io'
-    const pair=process.env.BANDFORGE_PAIRING_TOKEN||''
+    const pair=process.env.IELTSFORGE_PAIRING_TOKEN||process.env.BANDFORGE_PAIRING_TOKEN||''
     if(crossOrigin){
      if(pair.length<24)return json(403,{error:'Local web pairing disabled'})
      res.setHeader('Access-Control-Allow-Origin',origin)
@@ -48,5 +48,5 @@ export function createServer(service=createService()){
   }catch(e){json(e instanceof ApiError?e.status:500,{error:e instanceof ApiError?e.message:'Request failed'})}
  })
 }
-if(process.argv[1]&&path.resolve(process.argv[1])===path.resolve(fileURLToPath(import.meta.url))){createServer().listen(8787,'127.0.0.1',()=>console.log('BandForge: http://127.0.0.1:8787'))}
+if(process.argv[1]&&path.resolve(process.argv[1])===path.resolve(fileURLToPath(import.meta.url))){createServer().listen(8787,'127.0.0.1',()=>console.log('IELTSForge: http://127.0.0.1:8787'))}
 

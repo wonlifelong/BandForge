@@ -3,9 +3,9 @@ import react from '@vitejs/plugin-react'
 import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 export default defineConfig({
- base:process.env.BANDFORGE_PAGES==='1'?'/BandForge/':'/',
+ base:(process.env.IELTSFORGE_PAGES||process.env.BANDFORGE_PAGES)==='1'?'/IELTSForge/':'/',
  plugins:[react(),{
-  name:'bandforge-offline-assets',
+  name:'ieltsforge-offline-assets',
   generateBundle(_options,bundle){
    const assets=Object.keys(bundle).filter(name=>name.startsWith('assets/')).sort()
    const version=createHash('sha256').update(assets.join('\n')).digest('hex').slice(0,16)

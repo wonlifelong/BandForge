@@ -1,5 +1,5 @@
 const scope=new URL(self.registration.scope)
-const prefix='bandforge-offline-'+scope.pathname+'-'
+const prefix='ieltsforge-offline-'+scope.pathname+'-'
 let activeCache
 async function getCache(){if(activeCache)return activeCache;const keys=(await caches.keys()).filter(k=>k.startsWith(prefix));if(keys.length){activeCache=keys.at(-1);return activeCache}throw Error('No offline cache')}
 self.addEventListener('install',event=>event.waitUntil((async()=>{
