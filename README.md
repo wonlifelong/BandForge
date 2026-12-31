@@ -1,6 +1,38 @@
 # IELTSForge
 
-Independent, MIT-licensed local-first IELTS preparation workspace. Includes a resource library, four skill modules, vocabulary FSRS review, mistake notebook, adaptive plan, analytics and AI tutor. Original demo content only. No official affiliation. AI band scores are unofficial estimates.
+**Make IELTS preparation a daily learning system.**
+
+[![Try IELTSForge](https://img.shields.io/badge/Open-Live%20Workspace-2563EB?style=for-the-badge)](https://wonlifelong.github.io/IELTSForge/) [![MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE) · [简体中文](README.zh-CN.md)
+
+An independent, local-first workspace for building IELTS skills and managing your own learning resources. Start practicing in the browser with offline demo content or connect an optional AI provider for personalized assistance.
+
+## Everything in one workspace
+
+| Practice | Build knowledge | Track progress |
+|---|---|---|
+| Reading, listening, writing and speaking | Resource library and FSRS vocabulary review | Mistake notebook and learning analytics |
+| Guided exercises | Personal learning memory | Adaptive study plan |
+| Optional AI tutor | Import and backup | Review progress over time |
+
+## Workspace preview
+
+![IELTSForge dashboard](docs/previews/workspace.png)
+
+*Actual local dashboard with the default offline workspace.*
+
+```text
+ Your learning resources
+           |
+   Four IELTS skills ── Vocabulary review
+           |                    |
+     Practice feedback ── Mistake notebook
+           |
+    Learning memory and adaptive plan
+```
+
+[Open the interactive live preview](https://wonlifelong.github.io/IELTSForge/).
+
+The workspace uses original demo content. It has no official IELTS affiliation, and AI band scores are unofficial estimates.
 
 ## Run locally
 
